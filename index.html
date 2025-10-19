@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Логарифм: Есептер мен шешімдері</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0KOVEMRNWMskillkVp2SifJeCAnvrAFNW declaratory5A/cvyjdcaljJQJLoE6CI" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzYCcm2ftxcmaRuA+gluao5pTVePchJ5p2z" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+        .katex {
+            font-size: 1.1em;
+        }
+        .final-answer {
+            background-color: #dcfce7; /* Light green */
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid #4ade80; /* Green border */
+            display: inline-block;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Логарифм өрнектері мен теңдеулері</h1>
+            <p class="mt-2 text-lg text-gray-600">Интерактивті есептер жинағы</p>
+        </header>
+
+        <main id="problems-container" class="space-y-6 max-w-4xl mx-auto">
+            <!-- Problems will be injected here by JavaScript -->
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500">
+            <p>&copy; 2025 Interactive Math Problems</p>
+        </footer>
+    </div>
+
+    <script>
+        const problems = [
+          { id: 1, problem: `№1. Өрнектің мәнін табыңыз: \\( \\log_{0,3}{\\frac{1}{0,09}} \\)`, solution: `Негізгі логарифмдік тепе-теңдікті қолданамыз: \\( \\log_{a}{a^x} = x \\). <br> \\( 0,09 = (0,3)^2 \\), сондықтан \\( \\frac{1}{0,09} = \\frac{1}{(0,3)^2} = (0,3)^{-2} \\). <br> Орнына қоямыз: \\( \\log_{0,3}{(0,3)^{-2}} = -2 \\). <br> <b>Жауабы:</b> <span class='final-answer'>-2</span>`},
+          { id: 2, problem: `№2. Өрнектің мәнін табыңыз: \\( 3 \\cdot \\log_{0,1}{10^{2,4}} \\)`, solution: `Логарифм қасиетін қолданамыз: \\( \\log_{a^k}{b} = \\frac{1}{k} \\log_{a}{b} \\) және \\( \\log_a b^m = m \\log_a b \\).<br> \\( 0,1 = 10^{-1} \\).<br> \\( 3 \\cdot \\log_{10^{-1}}{10^{2,4}} = 3 \\cdot (\\frac{1}{-1}) \\cdot \\log_{10}{10^{2,4}} \\)<br> \\( = -3 \\cdot 2,4 \\cdot \\log_{10}{10} = -3 \\cdot 2,4 \\cdot 1 = -7,2 \\)<br> \\( -7,2 = -\\frac{72}{10} = -\\frac{36}{5} \\).<br><b>Жауабы:</b> <span class='final-answer'>\\( -\\frac{36}{5} \\)</span>`},
+          { id: 3, problem: `№3. Өрнектің мәнін табыңыз: \\( e^{5 \\ln{\\sqrt{6}}} \\)`, solution: `Логарифм қасиетін қолданамыз: \\( m \\log_a b = \\log_a b^m \\). \\( \\ln{x} \\) - бұл \\( \\log_e{x} \\). <br> \\( e^{5 \\ln{\\sqrt{6}}} = e^{\\ln{(\\sqrt{6})^5}} \\). <br> Негізгі логарифмдік тепе-теңдікті қолданамыз: \\( a^{\\log_a b} = b \\). <br> \\( e^{\\ln{(\\sqrt{6})^5}} = (\\sqrt{6})^5 = 6^{5/2} = (6^2) \\cdot 6^{1/2} = 36\\sqrt{6} \\). <br><b>Жауабы:</b> <span class='final-answer'>\\( 36\\sqrt{6} \\)</span>`},
+          { id: 4, problem: `№4. Өрнектің мәнін табыңыз: \\( 10^{1-\\lg{5}} \\)`, solution: `Дәреженің қасиетін қолданамыз: \\( a^{m-n} = \\frac{a^m}{a^n} \\). <br> \\( 10^{1-\\lg{5}} = \\frac{10^1}{10^{\\lg{5}}} \\). <br> \\( \\lg{x} \\) - бұл \\( \\log_{10}{x} \\). Негізгі логарифмдік тепе-теңдікті қолданамыз: \\( a^{\\log_a b} = b \\). <br> \\( \\frac{10}{10^{\\log_{10}{5}}} = \\frac{10}{5} = 2 \\). <br><b>Жауабы:</b> <span class='final-answer'>2</span>`},
+          { id: 5, problem: `№5. Өрнектің мәнін табыңыз: \\( 4^{\\log_{8}2} \\)`, solution: `Бұл есептің шарты PDF файлында анық емес. Ықтимал нұсқа: \\( 4^{\\log_{1/2} 8} = (2^2)^{\\log_{2^{-1}} 2^3} = 2^{2 \\cdot (-3)} = 2^{-6} = \\frac{1}{64} \\). Жауаптарда бұл нұсқа жоқ.`},
+          { id: 6, problem: `№6. Өрнектің мәнін табыңыз: \\( 36^{\\log_{6}5}+10^{1-lg~2}-3^{\\log_{9}36} \\)`, solution: `Өрнекті бөліктерге бөліп есептейміз: <br> 1) \\( 36^{\\log_{6}5} = (6^2)^{\\log_{6}5} = 6^{2\\log_{6}5} = 6^{\\log_{6}{5^2}} = 25 \\). <br> 2) \\( 10^{1-\\lg{2}} = \\frac{10^1}{10^{\\lg{2}}} = \\frac{10}{2} = 5 \\). <br> 3) \\( 3^{\\log_{9}36} = 3^{\\log_{3^2}{6^2}} = 3^{\\frac{2}{2}\\log_{3}6} = 3^{\\log_{3}6} = 6 \\). <br> Нәтижелерді біріктіреміз: \\( 25 + 5 - 6 = 24 \\). <br><b>Жауабы:</b> <span class='final-answer'>24</span>`},
+          { id: 7, problem: `№7. Өрнектің мәнін табыңыз: \\( 2^{6+\\log_{2}3}+10^{3~lg~3} \\)`, solution: `Өрнекті бөліктерге бөліп есептейміз: <br> 1) \\( 2^{6+\\log_{2}3} = 2^6 \\cdot 2^{\\log_{2}3} = 64 \\cdot 3 = 192 \\). <br> 2) \\( 10^{3\\lg{3}} = 10^{\\lg{3^3}} = 3^3 = 27 \\). <br> Нәтижелерді біріктіреміз: \\( 192 + 27 = 219 \\). <br><b>Жауабы:</b> <span class='final-answer'>219</span>`},
+          { id: 8, problem: `№8. Өрнектің мәнін табыңыз: \\( (\\sqrt{2})^{2+\\log_{2}5} \\)`, solution: `\\( (\\sqrt{2})^{2+\\log_{2}5} = (2^{1/2})^{2+\\log_{2}5} \\) <br> Дәреженің қасиетін қолданамыз: \\( (a^m)^n = a^{mn} \\). <br> \\( = 2^{\\frac{1}{2}(2+\\log_{2}5)} = 2^{1 + \\frac{1}{2}\\log_{2}5} = 2^1 \\cdot 2^{\\frac{1}{2}\\log_{2}5} \\) <br> \\( = 2 \\cdot 2^{\\log_{2}{5^{1/2}}} = 2 \\cdot 5^{1/2} = 2\\sqrt{5} \\). <br><b>Жауабы:</b> <span class='final-answer'>\\( 2\\sqrt{5} \\)</span>`},
+          { id: 9, problem: `№9. Өрнектің мәнін табыңыз: \\( \\frac{4^{\\log_{2}3}}{2^{\\frac{1}{3}log_{2}27}} \\)`, solution: `Алымы: \\( 4^{\\log_{2}3} = (2^2)^{\\log_{2}3} = 2^{2\\log_{2}3} = 2^{\\log_{2}{3^2}} = 9 \\). <br> Бөлімі: \\( 2^{\\frac{1}{3}\\log_{2}27} = 2^{\\log_{2}{27^{1/3}}} = 2^{\\log_{2}3} = 3 \\). <br> Нәтиже: \\( \\frac{9}{3} = 3 \\). <br><b>Жауабы:</b> <span class='final-answer'>3</span>`},
+          { id: 10, problem: `№10. Өрнектің мәнін табыңыз: \\( 36^{\\frac{1}{2}-log_{6}5}-5^{log_{5}5}+2^{3-log_{2}10}+4 \\)`, solution: `Бөлшектеп есептейік: <br> \\( 36^{\\frac{1}{2}-\\log_6 5} = \\frac{36^{1/2}}{36^{\\log_6 5}} = \\frac{6}{(6^2)^{\\log_6 5}} = \\frac{6}{6^{2\\log_6 5}} = \\frac{6}{25} \\). <br> \\( 5^{\\log_5 5} = 5^1 = 5 \\). <br> \\( 2^{3-\\log_2 10} = \\frac{2^3}{2^{\\log_2 10}} = \\frac{8}{10} = \\frac{4}{5} \\). <br> \\( \\frac{6}{25} - 5 + \\frac{4}{5} + 4 = \\frac{6}{25} - 1 + \\frac{20}{25} = \\frac{26}{25} - 1 = \\frac{1}{25} \\). <br><b>Жауабы:</b> <span class='final-answer'>\\(\\frac{1}{25}\\)</span>`},
+          { id: 11, problem: `№11. Өрнектің мәнін табыңыз: \\( \\sqrt[4]{4^{6~log_{8}5-log_{\\sqrt{2}}125}} \\)`, solution: `Дәрежені түрлендірейік: \\( 6\\log_8 5 = 6\\log_{2^3} 5 = 6 \\cdot \\frac{1}{3}\\log_2 5 = 2\\log_2 5 \\). <br> \\( \\log_{\\sqrt{2}} 125 = \\log_{2^{1/2}} 5^3 = \\frac{3}{1/2} \\log_2 5 = 6\\log_2 5 \\). <br> \\( 4^{2\\log_2 5 - 6\\log_2 5} = 4^{-4\\log_2 5} = (2^2)^{-4\\log_2 5} = 2^{-8\\log_2 5} = 2^{\\log_2 5^{-8}} = 5^{-8} \\). <br> \\( \\sqrt[4]{5^{-8}} = (5^{-8})^{1/4} = 5^{-2} = \\frac{1}{25} = 0.04 \\). <br><b>Жауабы:</b> <span class='final-answer'>0.04</span>`},
+          { id: 12, problem: `№12. Өрнектің мәнін табыңыз: \\( \\sqrt{-2~log_{\\frac{1}{3}}15+log_{\\frac{1}{3}}25} \\)`, solution: `Түбір астындағы өрнекті түрлендіреміз: <br> \\( \\log_{1/3}{15^{-2}} + \\log_{1/3}{25} = \\log_{1/3}{\\frac{1}{225}} + \\log_{1/3}{25} \\).<br> \\( = \\log_{1/3}(\\frac{1}{225} \\cdot 25) = \\log_{1/3}{\\frac{1}{9}} \\).<br> \\( \\log_{3^{-1}}{3^{-2}} = \\frac{-2}{-1}\\log_3 3 = 2 \\).<br> Сонда \\( \\sqrt{2} \\).<br><b>Жауабы:</b> <span class='final-answer'>\\( \\sqrt{2} \\)</span>`},
+          { id: 13, problem: `№13. Өрнектің мәнін есептеңіз: \\( \\frac{\\log_{7}8}{\\log_{7}15-\\log_{7}30} \\)`, solution: `Бөлімінен бастаймыз: \\( \\log_{7}15 - \\log_{7}30 = \\log_{7}{\\frac{15}{30}} = \\log_{7}{\\frac{1}{2}} = \\log_{7}{2^{-1}} = -\\log_{7}2 \\). <br> Енді бүкіл өрнекті қарастырамыз: \\( \\frac{\\log_{7}8}{-\\log_{7}2} = -\\frac{\\log_{7}{2^3}}{\\log_{7}2} = -\\frac{3\\log_{7}2}{\\log_{7}2} = -3 \\). <br><b>Жауабы:</b> <span class='final-answer'>-3</span>`},
+          { id: 14, problem: `№14. Өрнектің мәнін есептеңіз: \\( \\frac{lg~8+lg~18}{2~lg~2+lg~3} \\)`, solution: `Алымы: \\( \\lg{8} + \\lg{18} = \\lg(8 \\cdot 18) = \\lg(144) = \\lg(12^2) = 2\\lg{12} \\). <br> Бөлімі: \\( 2\\lg{2} + \\lg{3} = \\lg{2^2} + \\lg{3} = \\lg{4} + \\lg{3} = \\lg(4 \\cdot 3) = \\lg{12} \\). <br> Нәтиже: \\( \\frac{2\\lg{12}}{\\lg{12}} = 2 \\). <br><b>Жауабы:</b> <span class='final-answer'>2</span>`},
+          { id: 15, problem: `№15. Өрнектің мәнін есептеңіз: \\( log_{4}(log_{14}196)+log_{5}\\sqrt{5} \\)`, solution: `Бірінші қосылғыш: \\( \\log_{4}(\\log_{14}{14^2}) = \\log_{4}(2) = \\log_{2^2}(2) = \\frac{1}{2}\\log_2 2 = \\frac{1}{2} \\). <br> Екінші қосылғыш: \\( \\log_{5}{\\sqrt{5}} = \\log_{5}{5^{1/2}} = \\frac{1}{2} \\). <br> Қосынды: \\( \\frac{1}{2} + \\frac{1}{2} = 1 \\). <br><b>Жауабы:</b> <span class='final-answer'>1</span>`},
+          { id: 16, problem: `№16. Өрнектің мәнін есептеңіз: \\( log_{8}log_{4}log_{2}16 \\)`, solution: `Ішінен бастап есептейміз: \\( \\log_{2}16 = \\log_{2}{2^4} = 4 \\). <br> \\( \\log_{4}(4) = 1 \\). <br> \\( \\log_{8}(1) = 0 \\). <br><b>Жауабы:</b> <span class='final-answer'>0</span>`},
+          { id: 17, problem: `№17. Есептеңіз: \\( log_{\\frac{1}{2}}(5+2\\sqrt{6})+log_{\\frac{1}{2}}(5-2\\sqrt{6}) \\)`, solution: `Логарифмдердің қосындысының қасиетін қолданамыз: \\( \\log_a b + \\log_a c = \\log_a (bc) \\). <br> \\( \\log_{\\frac{1}{2}}((5+2\\sqrt{6})(5-2\\sqrt{6})) \\). <br> Жақша ішінде қысқаша көбейту формуласы \\( (a+b)(a-b)=a^2-b^2 \\) тұр: \\( (5)^2 - (2\\sqrt{6})^2 = 25 - 4 \\cdot 6 = 25 - 24 = 1 \\). <br> Сонда өрнек \\( \\log_{\\frac{1}{2}}(1) \\) болады. Кез келген негіздегі 1-дің логарифмі 0-ге тең. <br><b>Жауабы:</b> <span class='final-answer'>0</span>`},
+          { id: 18, problem: `№18. Өрнектің мәнін табыңыз: \\( 2^{log_{2}7}+log_{5}75-log_{5}3 \\)`, solution: `\\( 2^{\\log_2 7} = 7 \\). <br> \\( \\log_5 75 - \\log_5 3 = \\log_5{\\frac{75}{3}} = \\log_5 25 = 2 \\). <br> Қосынды: \\( 7 + 2 = 9 \\). <br><b>Жауабы:</b> <span class='final-answer'>9</span>`},
+          { id: 19, problem: `№19. Erep \\( x=log_{2}4-lg~20-lg~5 \\) болса, \\( 3^{x} \\) табыңыз`, solution: `\\( x = \\log_2 2^2 - (\\lg 20 + \\lg 5) = 2 - \\lg(20 \\cdot 5) = 2 - \\lg 100 = 2 - 2 = 0 \\). <br> Сонда \\( 3^x = 3^0 = 1 \\). <br><b>Жауабы:</b> <span class='final-answer'>1</span>`},
+          { id: 20, problem: `№20. Есептеңіз: \\( 6^{\\frac{2}{log_{3}36}+1} \\)`, solution: `\\( \\frac{2}{\\log_3 36} = 2\\log_{36}3 = \\log_{36}{3^2} = \\log_{36}9 \\).<br> \\( 6^{\\log_{36}9 + 1} = 6^{\\log_{6^2}9} \\cdot 6^1 = 6^{\\frac{1}{2}\\log_6 9} \\cdot 6 = 6^{\\log_6 9^{1/2}} \\cdot 6 = 6^{\\log_6 3} \\cdot 6 = 3 \\cdot 6 = 18 \\).<br><b>Жауабы:</b> <span class='final-answer'>18</span>`},
+          { id: 21, problem: `№21. \\( 4^{\\frac{1}{log_{9}2}}+3^{\\frac{1}{log_{4}\\sqrt{3}}} \\)`, solution: `\\( 4^{\\log_2 9} + 3^{\\log_{\\sqrt{3}} 4} = (2^2)^{\\log_2 3^2} + 3^{\\log_{3^{1/2}} 4} = 2^{2 \\cdot 2\\log_2 3} + 3^{2\\log_3 4} = 2^{4\\log_2 3} + 3^{\\log_3 4^2} = 3^4 + 16 = 81+16=97 \\).<br><b>Жауабы:</b> <span class='final-answer'>97</span>`},
+          { id: 22, problem: `№22. Өрнектің мәнін табыңыз: \\( \\sqrt[3]{2^{log_{8}125}+log_{3}5\\cdot log_{5}27} \\)`, solution: `Бірінші қосылғыш: \\( 2^{\\log_8 125} = 2^{\\log_{2^3}5^3} = 2^{\\frac{3}{3}\\log_2 5} = 2^{\\log_2 5} = 5 \\). <br> Екінші қосылғыш: \\( \\log_3 5 \\cdot \\log_5 27 = \\log_3 5 \\cdot \\log_5 3^3 = \\log_3 5 \\cdot 3\\log_5 3 = 3 \\). <br> Түбір астында: \\( 5+3=8 \\). \\( \\sqrt[3]{8} = 2 \\). <br><b>Жауабы:</b> <span class='final-answer'>2</span>`},
+          { id: 23, problem: `№23. Өрнектің мәнін табыңыз: \\( 6 \\cdot log_{2}125\\cdot log_{5}2+2^{lg7}\\cdot5^{lg~7} \\)`, solution: `Бірінші мүше: \\( 6 \\cdot \\log_2 5^3 \\cdot \\log_5 2 = 6 \\cdot 3\\log_2 5 \\cdot \\log_5 2 = 18 \\). <br> Екінші мүше: \\( (2 \\cdot 5)^{\\lg 7} = 10^{\\lg 7} = 7 \\). <br> Қосынды: \\( 18+7=25 \\). <br><b>Жауабы:</b> <span class='final-answer'>25</span>`},
+          { id: 24, problem: `№24. Өрнектің мәнін табыңыз: \\( \\frac{2}{log_{2}14}+\\frac{2}{log_{7}14} \\)`, solution: `\\( 2\\log_{14}2 + 2\\log_{14}7 = 2(\\log_{14}2 + \\log_{14}7) = 2\\log_{14}(2 \\cdot 7) = 2\\log_{14}(14) = 2 \\cdot 1 = 2 \\). <br><b>Жауабы:</b> <span class='final-answer'>2</span>`},
+          { id: 25, problem: `№25. Өрнектің мәнін табыңыз: \\( 9^{log_{3}4}+log_{\\sqrt{6}}3\\cdot log_{3}36 \\)`, solution: `Бірінші қосылғыш: \\( 9^{\\log_3 4} = (3^2)^{\\log_3 4} = 3^{2\\log_3 4} = 3^{\\log_3 16} = 16 \\). <br> Екінші қосылғыш: \\( \\log_{\\sqrt{6}}3 \\cdot \\log_3 36 = \\log_{\\sqrt{6}}36 = \\log_{6^{1/2}}6^2 = \\frac{2}{1/2}\\log_6 6 = 4 \\). <br> Қосынды: \\( 16+4=20 \\). <br><b>Жауабы:</b> <span class='final-answer'>20</span>`},
+          { id: 26, problem: `№26. Өрнектің мәнін табыңыз: \\( \\frac{5^{lg~20}}{20^{lg~5+1}} \\)`, solution: `\\( a^{\\log_c b} = b^{\\log_c a} \\) қасиетін қолданамыз, сонда \\( 5^{\\lg 20} = 20^{\\lg 5} \\). <br> \\( \\frac{20^{\\lg 5}}{20^{\\lg 5+1}} = \\frac{20^{\\lg 5}}{20^{\\lg 5} \\cdot 20^1} = \\frac{1}{20} \\). <br><b>Жауабы:</b> <span class='final-answer'>\\(\\frac{1}{20}\\)</span>`},
+          { id: 27, problem: `№27. Өрнектің мәнін табыңыз: \\( 4^{lg~3}-3^{lg~4} \\)`, solution: `\\( a^{\\log_c b} = b^{\\log_c a} \\) қасиетін қолданамыз. <br> \\( 4^{\\lg 3} = (2^2)^{\\lg 3} = 2^{2\\lg 3} = 2^{\\lg 9} \\). <br> \\( 3^{\\lg 4} = 3^{\\lg 2^2} = 3^{2\\lg 2} \\). Бұл жерде \\( 4^{\\lg 3} = 3^{\\lg 4} \\) екені бірден көрінбейді. Басқаша: \\( \\lg(4^{\\lg 3}) = \\lg 3 \\cdot \\lg 4 \\) және \\( \\lg(3^{\\lg 4}) = \\lg 4 \\cdot \\lg 3 \\). Логарифмдері тең, демек сандар да тең. <br> Сондықтан \\( 4^{\\lg 3} - 3^{\\lg 4} = 0 \\). <br><b>Жауабы:</b> <span class='final-answer'>0</span>`},
+          { id: 28, problem: `№28. Өрнектің мәнін табыныз: \\( \\frac{5^{log_{3}7+1}}{7^{log_{3}5}} \\)`, solution: `Алымын түрлендіреміз: \\( 5^{\\log_3 7+1} = 5^{\\log_3 7} \\cdot 5^1 \\). <br> \\( a^{\\log_c b} = b^{\\log_c a} \\) қасиеті бойынша \\( 5^{\\log_3 7} = 7^{\\log_3 5} \\). <br> \\( \\frac{7^{\\log_3 5} \\cdot 5}{7^{\\log_3 5}} = 5 \\). <br><b>Жауабы:</b> <span class='final-answer'>5</span>`},
+          { id: 29, problem: `№29. Есептеңіз: \\( 2^{\\sqrt{log_{2}3}}-3^{\\sqrt{log_{3}2}} \\)`, solution: `\\( a = \\log_2 3 \\) болсын, онда \\( \\log_3 2 = 1/a \\). \\( 2 = 3^{\\log_3 2} \\). <br> \\( 2^{\\sqrt{a}} = (3^{\\log_3 2})^{\\sqrt{a}} = 3^{\\frac{1}{a}\\sqrt{a}} = 3^{\\frac{1}{\\sqrt{a}}} = 3^{\\sqrt{1/a}} = 3^{\\sqrt{\\log_3 2}} \\). <br> Екі мүше бір-біріне тең болғандықтан, айырмасы 0. <br><b>Жауабы:</b> <span class='final-answer'>0</span>`},
+          { id: 30, problem: `№30. Теңдеуді шешіңіз: \\( 4~log_{81}(5x-12)=1 \\)`, solution: `Теңдеуді түрлендіреміз: \\( \\log_{81}(5x-12)=\\frac{1}{4} \\).<br> Логарифм анықтамасы бойынша: \\( 5x-12 = 81^{1/4} \\).<br> \\( 81=3^4 \\), сондықтан \\( 81^{1/4} = (3^4)^{1/4} = 3 \\). <br> \\( 5x-12 = 3 \\implies 5x=15 \\implies x=3 \\).<br><b>Жауабы:</b> <span class='final-answer'>3</span>`},
+          { id: 31, problem: `№31. Теңдеуді шешіңіз: \\( log_{7}(\\frac{5x-16}{2})=1 \\)`, solution: `Логарифм анықтамасы бойынша: \\( \\frac{5x-16}{2} = 7^1 \\).<br> \\( 5x-16=14 \\implies 5x=30 \\implies x=6 \\). <br><b>Жауабы:</b> <span class='final-answer'>6</span>`},
+          { id: 32, problem: `№32. \\( 2^{log_{3}x}=32 \\) теңдеуінің шешімінің квадратын табыңыз`, solution: `\\( 32 = 2^5 \\), сондықтан \\( 2^{\\log_3 x} = 2^5 \\).<br> Дәреже көрсеткіштерін теңестіреміз: \\( \\log_3 x = 5 \\).<br> \\( x = 3^5 = 243 \\).<br> Шешімнің квадраты: \\( x^2 = (3^5)^2 = 3^{10} = 59049 \\).<br><b>Жауабы:</b> <span class='final-answer'>59049</span>`},
+          { id: 33, problem: `№33. \\( log_{6}(3x-9)=1 \\) теңдеуінің шешімі жатқан аралықтарды көрсетіңіз`, solution: `\\( 3x-9 = 6^1 \\implies 3x=15 \\implies x=5 \\).<br> \\( x=5 \\) шешімі [1; 5] аралығына жатады.<br><b>Жауабы:</b> <span class='final-answer'>[1; 5]</span>`},
+          { id: 34, problem: `№34. \\( log_{2}(x^{2}-4x+1)=3 \\) теңдеуінің түбірлерінің қосындысын табыңыз`, solution: `\\( x^2-4x+1 = 2^3 = 8 \\).<br> \\( x^2-4x-7=0 \\).<br> Виет теоремасы бойынша келтірілген квадрат теңдеудің түбірлерінің қосындысы \\( x_1+x_2 = -p \\) формуласымен анықталады.<br> \\( x_1+x_2 = -(-4) = 4 \\).<br><b>Жауабы:</b> <span class='final-answer'>4</span>`},
+          { id: 35, problem: `№35. Теңдеуді шешіңіз: \\( log_{3}log_{2}(4^{x}-8)=1 \\)`, solution: `\\( \\log_2(4^x-8) = 3^1=3 \\).<br> \\( 4^x-8 = 2^3=8 \\).<br> \\( 4^x=16 \\implies (2^2)^x = 2^4 \\implies 2x=4 \\implies x=2 \\).<br><b>Жауабы:</b> <span class='final-answer'>2</span>`},
+          { id: 36, problem: `№36. Теңдеуді шешіңіз: \\( log_{3}log_{2}(x-4)=1 \\)`, solution: `\\( \\log_2(x-4)=3^1=3 \\).<br> \\( x-4=2^3=8 \\implies x=12 \\).<br><b>Жауабы:</b> <span class='final-answer'>12</span>`},
+          { id: 37, problem: `№37. Теңдеуді шешіңіз: \\( lg(3+2~lg(1+x))=0 \\)`, solution: `\\( 3+2\\lg(1+x) = 10^0=1 \\).<br> \\( 2\\lg(1+x)=-2 \\implies \\lg(1+x)=-1 \\).<br> \\( 1+x=10^{-1}=0.1 \\implies x=-0.9 \\).<br><b>Жауабы:</b> <span class='final-answer'>-0.9</span>`},
+          { id: 38, problem: `№38. Теңдеуді шешіңіз: \\( log_{x}(2x^{2}-4x+3)=2 \\)`, solution: `ММЖ: \\(x>0, x \\neq 1\\).<br> \\( 2x^2-4x+3=x^2 \\implies x^2-4x+3=0 \\).<br> Түбірлері: \\(x_1=1, x_2=3\\).<br> ММЖ шарты бойынша \\(x=1\\) түбір бола алмайды. Сондықтан \\(x=3\\).<br><b>Жауабы:</b> <span class='final-answer'>3</span>`},
+          { id: 39, problem: `№39. Теңдеудің түбірлерінің көбейтіндісін табыңыз: \\( |log_{2}(x+1)|=2 \\)`, solution: `Модульдің анықтамасы бойынша: <br> 1) \\(\\log_2(x+1)=2 \\implies x+1=2^2=4 \\implies x_1=3\\).<br> 2) \\(\\log_2(x+1)=-2 \\implies x+1=2^{-2}=1/4 \\implies x_2=-3/4\\).<br> Түбірлердің көбейтіндісі: \\(3 \\cdot (-3/4) = -9/4 = -2.25\\).<br><b>Жауабы:</b> <span class='final-answer'>-2.25</span>`},
+          { id: 40, problem: `№40. Теңдеуді шешіңіз: \\( 2^{\\frac{1}{log_{8}x}}=\\frac{1}{64} \\)`, solution: `\\( 2^{\\log_x 8} = 2^{-6} \\).<br> \\( \\log_x 8 = -6 \\implies x^{-6}=8 \\).<br> \\( (x^2)^{-3}=2^3 \\) жарамсыз. \\( (x^{-2})^3=2^3 \\implies x^{-2}=2 \\).<br> \\( \\frac{1}{x^2} = 2 \\implies x^2 = \\frac{1}{2} \\implies x = \\frac{1}{\\sqrt{2}} \\) (ММЖ: x>0).<br><b>Жауабы:</b> <span class='final-answer'>\\(\\frac{1}{\\sqrt{2}}\\)</span>`},
+          { id: 41, problem: `№41. Теңдеуді шешіңіз: \\( log_{9}x+2~log_{3}x=5 \\)`, solution: `\\( \\log_{3^2}x + 2\\log_3 x = 5 \\).<br> \\( \\frac{1}{2}\\log_3 x + 2\\log_3 x = 5 \\).<br> \\( (\\frac{1}{2}+2)\\log_3 x = 5 \\implies \\frac{5}{2}\\log_3 x = 5 \\).<br> \\( \\log_3 x = 2 \\implies x=3^2=9 \\).<br><b>Жауабы:</b> <span class='final-answer'>9</span>`},
+          { id: 42, problem: `№42. Теңдеуді шешіңіз: \\( 2\\cdot4^{log_{2}x}=7x+4 \\)`, solution: `\\( 2 \\cdot (2^2)^{\\log_2 x} = 7x+4 \\implies 2 \\cdot 2^{2\\log_2 x} = 7x+4 \\).<br> \\( 2 \\cdot (2^{\\log_2 x})^2 = 7x+4 \\implies 2x^2 = 7x+4 \\).<br> \\( 2x^2-7x-4=0 \\). Дискриминант \\(D=49-4(2)(-4)=81\\).<br> \\( x_{1,2} = \\frac{7 \\pm 9}{4} \\implies x_1=4, x_2=-0.5 \\).<br> ММЖ (x>0) бойынша \\(x=4\\).<br><b>Жауабы:</b> <span class='final-answer'>4</span>`},
+          { id: 43, problem: `№43. Теңдеуді шешіңіз: \\( lg(3-x^{2})=lg(x-9) \\)`, solution: `Мүмкін мәндер жиынын табамыз: <br> 1) \\(3-x^2>0 \\implies x^2<3 \\implies -\\sqrt{3} < x < \\sqrt{3} \\). <br> 2) \\(x-9>0 \\implies x>9\\). <br> Екі шартты бір мезгілде қанағаттандыратын х мәні жоқ. Жүйенің шешімі бос жиын.<br><b>Жауабы:</b> <span class='final-answer'>Шешімі жоқ</span>`},
+          { id: 44, problem: `№44. Теңдеуді шешіңіз: \\( log_{\\pi}(x+1)+log_{\\pi}(x)=log_{\\frac{1}{\\pi}}\\frac{1}{2} \\)`, solution: `ММЖ: \\(x > 0\\).<br> \\( \\log_{\\pi}(x(x+1)) = \\log_{\\pi^{-1}}{2^{-1}} = \\frac{-1}{-1}\\log_{\\pi}2 = \\log_{\\pi}2 \\).<br> \\( x^2+x=2 \\implies x^2+x-2=0 \\).<br> Түбірлері \\(x_1=1, x_2=-2\\).<br> ММЖ (x>0) шарты бойынша \\(x=1\\).<br><b>Жауабы:</b> <span class='final-answer'>1</span>`},
+          { id: 45, problem: `№45. Теңдеуді шешіңіз: \\( log_{6}x=1-log_{6}(x-1) \\)`, solution: `ММЖ: \\(x>1\\).<br> \\( \\log_6 x + \\log_6(x-1) = 1 \\implies \\log_6(x(x-1))=1 \\).<br> \\( x^2-x=6^1 \\implies x^2-x-6=0 \\).<br> Түбірлері \\(x_1=3, x_2=-2\\).<br> ММЖ (x>1) шарты бойынша \\(x=3\\).<br><b>Жауабы:</b> <span class='final-answer'>3</span>`},
+          { id: 46, problem: `№46. Теңдеуді шешіңіз: \\( lg(x+6)-2=\\frac{1}{2}lg(2x-3)-lg~25 \\)`, solution: `\\( \\lg(x+6) - \\lg 100 = \\lg(2x-3)^{1/2} - \\lg 25 \\).<br> \\( \\lg{\\frac{x+6}{100}} = \\lg{\\frac{\\sqrt{2x-3}}{25}} \\implies \\frac{x+6}{100} = \\frac{\\sqrt{2x-3}}{25} \\).<br> \\( x+6 = 4\\sqrt{2x-3} \\). Екі жағын да квадраттаймыз:<br> \\( (x+6)^2 = 16(2x-3) \\implies x^2+12x+36 = 32x-48 \\implies x^2-20x+84=0 \\).<br> Түбірлері \\(x_1=6, x_2=14\\). Екеуі де ММЖ-ны (x>1.5, x+6>0) қанағаттандырады.<br><b>Жауабы:</b> <span class='final-answer'>6; 14</span>`},
+          { id: 47, problem: `№47. Теңдеуді шешіңіз: \\( \\frac{log_{4}(2-x)}{log_{4}\\sqrt[3]{5x+4}}=3 \\)`, solution: `Логарифм негізін ауыстыру формуласы бойынша: \\( \\log_{\\sqrt[3]{5x+4}}(2-x) = 3 \\).<br> Логарифм анықтамасы бойынша: \\( 2-x = (\\sqrt[3]{5x+4})^3 \\).<br> \\( 2-x = 5x+4 \\implies 6x=-2 \\implies x=-1/3 \\).<br><b>Жауабы:</b> <span class='final-answer'>-1/3</span>`},
+          { id: 48, problem: `№48. Теңдеуді шешіңіз: \\( ln(x+5)-ln(3x+25)=ln(x-15)-ln~17 \\)`, solution: `ММЖ: \\(x>15\\).<br> \\( \\ln{\\frac{x+5}{3x+25}} = \\ln{\\frac{x-15}{17}} \\).<br> \\( \\frac{x+5}{3x+25} = \\frac{x-15}{17} \\implies 17(x+5)=(x-15)(3x+25) \\).<br> \\( 17x+85 = 3x^2+25x-45x-375 \\implies 3x^2-37x-460=0 \\).<br> \\( D = 37^2-4(3)(-460) = 1369+5520=6889=83^2 \\).<br> \\( x_{1,2}=\\frac{37\\pm83}{6} \\implies x_1=20, x_2=-23/3 \\).<br> ММЖ (x>15) бойынша \\(x=20\\).<br><b>Жауабы:</b> <span class='final-answer'>20</span>`},
+          { id: 49, problem: `№49. Теңдеуді шешіңіз: \\( lg^{2}(x+5)-lg(x+5)^{3}+2=0 \\)`, solution: `\\( (\\lg(x+5))^2 - 3\\lg(x+5)+2=0 \\).<br> \\( t = \\lg(x+5) \\) деп белгілейік: \\( t^2-3t+2=0 \\).<br> Түбірлері \\(t_1=1, t_2=2\\).<br> 1) \\(\\lg(x+5)=1 \\implies x+5=10 \\implies x_1=5\\).<br> 2) \\(\\lg(x+5)=2 \\implies x+5=100 \\implies x_2=95\\).<br><b>Жауабы:</b> <span class='final-answer'>5; 95</span>`},
+          { id: 50, problem: `№50. Теңдеуді шешіңіз: \\( log_{2}^{2}x+log_{2}x^{2}=-1 \\)`, solution: `\\( (\\log_2 x)^2 + 2\\log_2 x + 1 = 0 \\).<br> \\( t=\\log_2 x \\) деп белгілейік: \\( t^2+2t+1=0 \\implies (t+1)^2=0 \\implies t=-1 \\).<br> \\( \\log_2 x = -1 \\implies x = 2^{-1} = 0.5 \\).<br><b>Жауабы:</b> <span class='final-answer'>0.5</span>`},
+          { id: 51, problem: `№51. Теңдеуді шешіңіз: \\( log_{2}x-2~log_{x}2=-1 \\)`, solution: `\\( t = \\log_2 x \\) деп белгілейік, сонда \\( \\log_x 2 = 1/t \\).<br> \\( t - \\frac{2}{t} = -1 \\). Екі жағын да t-ға көбейтеміз: \\( t^2 - 2 = -t \\implies t^2+t-2=0 \\).<br> Түбірлері \\(t_1=1, t_2=-2\\).<br> 1) \\(\\log_2 x=1 \\implies x_1=2\\).<br> 2) \\(\\log_2 x=-2 \\implies x_2=2^{-2}=1/4\\).<br><b>Жауабы:</b> <span class='final-answer'>2; 1/4</span>`},
+          { id: 52, problem: `№52. Теңдеуді шешіңіз: \\( log_{3}(2x+1)=2~log_{2x+1}3+1 \\)`, solution: `\\( t = \\log_3(2x+1) \\) деп белгілейік.<br> \\( t = \\frac{2}{t} + 1 \\implies t^2-t-2=0 \\).<br> Түбірлері \\(t_1=2, t_2=-1\\).<br> 1) \\(\\log_3(2x+1)=2 \\implies 2x+1=9 \\implies x_1=4\\).<br> 2) \\(\\log_3(2x+1)=-1 \\implies 2x+1=1/3 \\implies 2x=-2/3 \\implies x_2=-1/3\\).<br><b>Жауабы:</b> <span class='final-answer'>4; -1/3</span>`},
+          { id: 53, problem: `№53. \\( log_{2}x+log_{3}x=1 \\) теңдеуін шешіңіз`, solution: `Жаңа негізге көшу формуласын қолданамыз: \\( \\frac{\\lg x}{\\lg 2} + \\frac{\\lg x}{\\lg 3} = 1 \\).<br> \\( \\lg x (\\frac{1}{\\lg 2} + \\frac{1}{\\lg 3}) = 1 \\implies \\lg x (\\frac{\\lg 3 + \\lg 2}{\\lg 2 \\lg 3}) = 1 \\).<br> \\( \\lg x = \\frac{\\lg 2 \\lg 3}{\\lg 6} \\). Бұл күрделі. Есептің жауап нұсқаларынан тексерген оңай. \\( x = 2^{\\log_6 3} \\) жауабын тексерейік: \\( \\log_2(2^{\\log_6 3}) + \\log_3(2^{\\log_6 3}) = \\log_6 3 + \\log_3 2 \\cdot \\log_6 3 = \\log_6 3 (1+\\log_3 2) = \\log_6 3 (\\log_3 3 + \\log_3 2) = \\log_6 3 \\cdot \\log_3 6 = 1 \\). <br><b>Жауабы:</b> <span class='final-answer'>\\(2^{\\log_6 3}\\)</span>`},
+          { id: 54, problem: `№54. Теңдеуді шешіңіз: \\( x^{\\frac{lg~x+7}{4}}=10^{lg~x+1} \\)`, solution: `Екі жағын да 10-дық негізде логарифмдейміз: \\( \\lg(x^{\\frac{\\lg x+7}{4}}) = \\lg(10^{\\lg x+1}) \\).<br> \\( \\frac{\\lg x+7}{4} \\cdot \\lg x = \\lg x + 1 \\).<br> \\( t=\\lg x \\) деп белгілейік: \\( (t+7)t = 4(t+1) \\implies t^2+7t=4t+4 \\implies t^2+3t-4=0 \\).<br> Түбірлері \\(t_1=1, t_2=-4\\).<br> 1) \\(\\lg x=1 \\implies x_1=10\\).<br> 2) \\(\\lg x=-4 \\implies x_2=10^{-4}\\).<br><b>Жауабы:</b> <span class='final-answer'>10; 10⁻⁴</span>`},
+          { id: 55, problem: `№55. \\( 6^{log_{6}^{2}x}+x^{log_{6}x}=12 \\) теңдеуінің шешімдерінің көбейтіндісін табыңыз`, solution: `\\( a^{\\log_a b} = b \\) қасиетін қолданып, \\( x = 6^{\\log_6 x} \\) деп жазамыз. <br> \\( x^{\\log_6 x} = (6^{\\log_6 x})^{\\log_6 x} = 6^{(\\log_6 x)^2} = 6^{\\log_6^2 x} \\).<br> Теңдеу: \\( 6^{\\log_6^2 x} + 6^{\\log_6^2 x} = 12 \\implies 2 \\cdot 6^{\\log_6^2 x} = 12 \\).<br> \\( 6^{\\log_6^2 x} = 6 \\implies \\log_6^2 x = 1 \\implies \\log_6 x = \\pm 1 \\).<br> 1) \\(\\log_6 x=1 \\implies x_1=6\\). 2) \\(\\log_6 x=-1 \\implies x_2=1/6\\).<br> Көбейтіндісі: \\(6 \\cdot 1/6 = 1\\).<br><b>Жауабы:</b> <span class='final-answer'>1</span>`},
+          { id: 56, problem: `№56. Теңдеуді шешіңіз: \\( 2^{log_{2}^{2}x}+x^{log_{2}x}=4 \\)`, solution: `Алдыңғы есепке ұқсас, \\( x^{\\log_2 x} = 2^{\\log_2^2 x} \\).<br> Теңдеу: \\( 2^{\\log_2^2 x} + 2^{\\log_2^2 x} = 4 \\implies 2 \\cdot 2^{\\log_2^2 x} = 4 \\).<br> \\( 2^{\\log_2^2 x} = 2 \\implies \\log_2^2 x = 1 \\implies \\log_2 x = \\pm 1 \\).<br> 1) \\(\\log_2 x=1 \\implies x_1=2\\). 2) \\(\\log_2 x=-1 \\implies x_2=1/2\\).<br><b>Жауабы:</b> <span class='final-answer'>2; 0.5</span>`},
+          { id: 57, problem: `№57. Теңдеуді шешіңіз: \\( x^{lg~x}=100x \\)`, solution: `Екі жағын да 10-дық негізде логарифмдейміз: \\( \\lg(x^{\\lg x}) = \\lg(100x) \\).<br> \\( (\\lg x) \\cdot (\\lg x) = \\lg 100 + \\lg x \\).<br> \\( (\\lg x)^2 = 2 + \\lg x \\).<br> \\( t=\\lg x \\) деп белгілейік: \\( t^2-t-2=0 \\).<br> Түбірлері \\(t_1=2, t_2=-1\\).<br> 1) \\(\\lg x=2 \\implies x_1=100\\). 2) \\(\\lg x=-1 \\implies x_2=0.1\\).<br><b>Жауабы:</b> <span class='final-answer'>100; 0.1</span>`}
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('problems-container');
+            if (!container) return;
+
+            problems.forEach(p => {
+                const problemCard = document.createElement('div');
+                problemCard.className = 'bg-white p-6 rounded-lg shadow-md transition-shadow duration-300 hover:shadow-lg';
+
+                problemCard.innerHTML = `
+                    <div class="problem-statement text-lg mb-4">${p.problem}</div>
+                    <button class="toggle-solution-btn bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-colors duration-300">
+                        Шешімін көрсету
+                    </button>
+                    <div class="solution-content mt-4 border-t pt-4 text-gray-700 leading-relaxed" style="display: none;">
+                        ${p.solution}
+                    </div>
+                `;
+                container.appendChild(problemCard);
+            });
+
+            // Add event listeners to buttons
+            container.addEventListener('click', function(e) {
+                if (e.target.classList.contains('toggle-solution-btn')) {
+                    const button = e.target;
+                    const solutionDiv = button.nextElementSibling;
+                    const isVisible = solutionDiv.style.display === 'block';
+
+                    solutionDiv.style.display = isVisible ? 'none' : 'block';
+                    button.textContent = isVisible ? 'Шешімін көрсету' : 'Шешімін жасыру';
+                    
+                    // Re-render KaTeX for the solution if it was hidden
+                    if (!isVisible) {
+                        renderMathInElement(solutionDiv, {
+                            delimiters: [
+                                {left: "\\(", right: "\\)", display: false},
+                                {left: "\\[", right: "\\]", display: true},
+                                {left: "$$", right: "$$", display: true},
+                                {left: "$", right: "$", display: false},
+                            ]
+                        });
+                    }
+                }
+            });
+
+            // Initial render for all problems
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\[", right: "\\]", display: true},
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false},
+                ]
+            });
+        });
+    </script>
+</body>
+</html>
+
